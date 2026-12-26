@@ -55,6 +55,7 @@ import org.springframework.ide.vscode.boot.index.cache.IndexCacheVoid;
 import org.springframework.ide.vscode.boot.java.Annotations;
 import org.springframework.ide.vscode.boot.java.BuildCommandProvider;
 import org.springframework.ide.vscode.boot.java.JavaDefinitionHandler;
+import org.springframework.ide.vscode.boot.java.beans.BeanLifecycleMethodProvider;
 import org.springframework.ide.vscode.boot.java.beans.BeanNameDefinitionProvider;
 import org.springframework.ide.vscode.boot.java.beans.NamedDefinitionProvider;
 import org.springframework.ide.vscode.boot.java.conditionals.ConditionalOnBeanDefinitionProvider;
@@ -461,7 +462,8 @@ public class BootLanguageServerBootApp {
 	}
 	
 	@Bean
-	JavaDefinitionHandler javaDefinitionHandler(SimpleLanguageServer server, CompilationUnitCache cuCache, JavaProjectFinder projectFinder, SpringMetamodelIndex springIndex, JdtDataQuerySemanticTokensProvider qurySemanticTokens, BootJavaConfig config) {
+	JavaDefinitionHandler javaDefinitionHandler(SimpleLanguageServer server, CompilationUnitCache cuCache, JavaProjectFinder projectFinder, SpringMetamodelIndex springIndex,
+			JdtDataQuerySemanticTokensProvider qurySemanticTokens, BootJavaConfig config, JavaElementLocationProvider javaElementLocationProvider) {
 		return new JavaDefinitionHandler(cuCache, projectFinder, List.of(
 				new ValueDefinitionProvider(config),
 				onlyWhen(config, FeatureFlag.CLASSPATH_RESOURCE_NAVIGATION, new ConditionalOnResourceDefinitionProvider()),
@@ -470,6 +472,7 @@ public class BootLanguageServerBootApp {
 				onlyWhen(config, FeatureFlag.BEAN_NAME_NAVIGATION, new BeanNameDefinitionProvider(springIndex, Set.of(Annotations.RESOURCE_JAVAX, Annotations.RESOURCE_JAKARTA))),
 				onlyWhen(config, FeatureFlag.BEAN_NAME_NAVIGATION, new BeanNameDefinitionProvider(springIndex, Set.of(Annotations.QUALIFIER))),
 				onlyWhen(config, FeatureFlag.BEAN_NAME_NAVIGATION, new NamedDefinitionProvider(springIndex)),
+				onlyWhen(config, FeatureFlag.BEAN_LIFECYCLE_METHOD_NAVIGATION, new BeanLifecycleMethodProvider(cuCache, javaElementLocationProvider)),
 				onlyWhen(config, FeatureFlag.DATA_QUERY_PARAMETER_NAVIGATION, new DataQueryParameterDefinitionProvider(server.getTextDocumentService(), qurySemanticTokens)),
 				onlyWhen(config, FeatureFlag.SPEL_NAVIGATION, new SpelDefinitionProvider(springIndex, cuCache))
 			),

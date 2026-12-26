@@ -25,6 +25,7 @@ It is an object that maps a feature id to `true` (on) or `false` (off):
 | `value-property-completion` | Property key proposals in `@Value` |
 | `value-classpath-completion` | `classpath:` resource proposals in `@Value` |
 | `bean-name-completion` | Bean name proposals in `@DependsOn`, `@Qualifier`, `@Resource`, `@Named`, `@ConditionalOn(Missing)Bean` |
+| `bean-lifecycle-method-completion` | Method proposals for `initMethod` and `destroyMethod` in `@Bean` |
 | `bean-type-completion` | Bean type proposals in `@ConditionalOn(Missing)Bean` |
 | `profile-completion` | Profile proposals in `@Profile` |
 | `conditional-on-property-completion` | Key proposals in `@ConditionalOnProperty` |
@@ -41,6 +42,7 @@ It is an object that maps a feature id to `true` (on) or `false` (off):
 |---|---|
 | `property-key-navigation` | Definition and references on property keys in `@Value` and `@ConditionalOnProperty` |
 | `bean-name-navigation` | Definition and references on bean names in `@DependsOn`, `@Qualifier`, `@Resource`, `@Named`, `@ConditionalOn(Missing)Bean` |
+| `bean-lifecycle-method-navigation` | Go to the method named by `initMethod` or `destroyMethod` in `@Bean` |
 | `profile-navigation` | References on profile names in `@Profile` |
 | `classpath-resource-navigation` | Definition on `classpath:` resources in annotation values |
 | `data-query-parameter-navigation` | Definition on parameters in data queries |

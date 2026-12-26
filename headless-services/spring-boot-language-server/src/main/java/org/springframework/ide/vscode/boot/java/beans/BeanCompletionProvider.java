@@ -32,6 +32,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.ide.vscode.boot.app.BootJavaConfig;
 import org.springframework.ide.vscode.boot.index.SpringMetamodelIndex;
 import org.springframework.ide.vscode.boot.java.Annotations;
+import org.springframework.ide.vscode.boot.java.annotations.AnnotationAttributeCompletionProcessor;
 import org.springframework.ide.vscode.boot.java.annotations.AnnotationHierarchies;
 import org.springframework.ide.vscode.boot.java.handlers.CompletionProvider;
 import org.springframework.ide.vscode.boot.java.utils.ASTUtils;
@@ -43,6 +44,7 @@ import org.springframework.ide.vscode.commons.util.text.TextDocument;
 
 /**
  * @author Udayani V
+ * @author 박재홍
  */
 public class BeanCompletionProvider implements CompletionProvider {
 
@@ -58,6 +60,14 @@ public class BeanCompletionProvider implements CompletionProvider {
 		this.javaProjectFinder = javaProjectFinder;
 		this.springIndex = springIndex;
 		this.config = config;
+	}
+
+	@Override
+	public void provideCompletions(ASTNode node, Annotation annotation, ITypeBinding type, int offset, TextDocument doc,
+			Collection<ICompletionProposal> completions) {
+		var providers = BeanLifecycleMethodProvider.completionProviders(config, doc);
+		new AnnotationAttributeCompletionProcessor(javaProjectFinder, providers)
+				.provideCompletions(node, annotation, type, offset, doc, completions);
 	}
 
 	@Override

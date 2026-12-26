@@ -38,6 +38,9 @@ public enum FeatureFlag {
 	/** Bean name proposals in {@code @DependsOn}, {@code @Qualifier}, {@code @Resource}, {@code @Named}, {@code @ConditionalOn(Missing)Bean} */
 	BEAN_NAME_COMPLETION("bean-name-completion"),
 
+	/** Lifecycle method proposals in {@code @Bean} */
+	BEAN_LIFECYCLE_METHOD_COMPLETION("bean-lifecycle-method-completion"),
+
 	/** Bean type proposals in {@code @ConditionalOn(Missing)Bean} */
 	BEAN_TYPE_COMPLETION("bean-type-completion"),
 
@@ -76,6 +79,9 @@ public enum FeatureFlag {
 
 	/** Go to definition / references on bean names in {@code @DependsOn}, {@code @Qualifier}, {@code @Resource}, {@code @Named}, {@code @ConditionalOn(Missing)Bean} */
 	BEAN_NAME_NAVIGATION("bean-name-navigation"),
+
+	/** Go to the lifecycle method referenced by {@code @Bean} */
+	BEAN_LIFECYCLE_METHOD_NAVIGATION("bean-lifecycle-method-navigation"),
 
 	/** References on profile names in {@code @Profile} */
 	PROFILE_NAVIGATION("profile-navigation"),

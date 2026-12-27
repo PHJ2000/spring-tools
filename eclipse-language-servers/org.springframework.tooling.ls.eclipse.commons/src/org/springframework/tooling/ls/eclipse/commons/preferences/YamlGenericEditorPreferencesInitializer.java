@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2018 Pivotal, Inc.
+ * Copyright (c) 2018, 2026 Pivotal, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v1.0
  * which accompanies this distribution, and is available at
@@ -19,6 +19,7 @@ import org.springframework.tooling.ls.eclipse.commons.LanguageServerCommonsActiv
  * Initializers of preferences for Generic editor for YAML ls extensions
  *
  * @author Alex Boyko
+ * @author 박재홍
  *
  */
 public class YamlGenericEditorPreferencesInitializer extends AbstractPreferenceInitializer {
@@ -27,6 +28,8 @@ public class YamlGenericEditorPreferencesInitializer extends AbstractPreferenceI
 	public void initializeDefaultPreferences() {
 		IPreferenceStore store = LanguageServerCommonsActivator.getInstance().getPreferenceStore();
 		store.setDefault(AbstractDecoratedTextEditorPreferenceConstants.EDITOR_TAB_WIDTH, 2);
+		// TM4E reads this preference when it indents a new line on Enter.
+		store.setDefault(AbstractDecoratedTextEditorPreferenceConstants.EDITOR_SPACES_FOR_TABS, true);
 	}
 
 }
